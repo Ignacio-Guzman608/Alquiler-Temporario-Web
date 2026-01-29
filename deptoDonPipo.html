@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departamento Lago</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <nav class="nav-simple">
+        <a href="index.html">⟨⟨ Pagina Principal</a>
+    </nav>
+</header>
+
+<main class="contenedor">
+
+    <h1 class="titulo-depto">Departamento Don Pipo</h1>
+
+    <!-- CARRUSEL -->
+    <div class="carousel">
+        <button class="carousel-btn prev">‹</button>
+
+        <div class="carousel-viewport">
+            <div class="carousel-track">
+                <img src="multimedia/CarrucelDDP/DDP_Main.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img1.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img2.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img3.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img4.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img5.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img6.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img7.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img8.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img9.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img10.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img11.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img12.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img13.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img14.jpg" />
+                <img src="multimedia/CarrucelDDP/DDP_img15.jpg" />
+            </div>
+        </div>
+
+        <button class="carousel-btn next">›</button>
+    </div>
+
+    <!-- BOTÓN WHATSAPP -->
+    <a
+        href="https://wa.me/543541233353?text=Hola,%20quisiera%20consultar%20por%20el%20departamento%20Don%20Pipo"
+        class="boton-whatsapp-depto"
+        target="_blank"
+    >
+        <img src="multimedia/logoWhatsapp.png" alt="WhatsApp">
+        Consultar por este departamento
+    </a>
+
+    <section class="bloque">
+        <h2>Descripción</h2>
+        <p>
+            Disfruta de unas vacaciones inolvidables. 
+            Departamento interno atendedido por sus propios dueños, diseñado para la comodida y el disfrute de tu grupo familiar 
+        </p>
+        <p><strong>Capacidad:</strong> hasta 5 personas</p>
+        <p><strong>Dormitorios:</strong> 2</p>
+    </section>
+
+    <section class="bloque">
+        <h2>Comodidades</h2>
+        <ul class="lista">
+            <li>Wi-Fi</li>
+            <li>Aire acondicionado</li>
+            <li>Pileta exclusiva</li>
+            <li>Cocina equipada</li>
+            <li>Ropa de cama</li>
+            <li>Quincho y asador</li>
+            <li>Reposeras y sombrilla</li>
+            <li>Cochera techada</li>
+        </ul>
+    </section>
+
+    <section class="bloque">
+        <h2>Información importante</h2>
+        <ul class="lista">
+            <li>Check-in: desde las 12 hs</li>
+            <li>Check-out: hasta las 10 hs</li>
+            <li>avisar con antelacion los horarios de check-in y check-out</li>
+            <li>No se permite fumar</li>
+            <li>solo se aceptan mascotas consultando previamente</li>
+        </ul>
+    </section>
+
+    <section class="bloque">
+        <h2>Ubicacion y entorno</h2>
+        <ul class="lista">
+            <li>Sobre voulebar de adoquin (calle Roma) en Villa Carlos Paz, Córdoba</li>
+            <li>10 minutos del centro</li>
+            <li>10 minutos a los balnearios cabalango y fantasio</li>
+            <li>Area tranquila</li>
+            <li>Rodeado de naturalaza</li>
+            <li>Comercios varios muy cerca</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-contenido">
+
+        <div class="footer-col">
+            <h4>Mariela Fabiana Lima</h4>
+            <p>Permitime ayudarte para que encuentres el alojamiento perfecto para vos en Villa Carlos Paz.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Redes sociales</h4>
+            <a href="https://www.instagram.com/marielafabianalima/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/alquilertempvcp/" target="_blank">Facebook</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Soporte técnico</h4>
+            <p>
+                Sugerencias o mejoras:<br>
+                <a href="mailto:soportealquilertemporario@gmail.com">
+                    soportealquilertemporario@gmail.com
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer-copy">
+        © 2025 Alquiler Temporario · Villa Carlos Paz
+    </div>
+</footer>
+
+<script>
+  const track = document.querySelector('.carousel-track');
+  const images = document.querySelectorAll('.carousel-track img');
+  const prevBtn = document.querySelector('.carousel-btn.prev');
+  const nextBtn = document.querySelector('.carousel-btn.next');
+
+  let index = 0;
+
+  function imagesPerView() {
+    return window.innerWidth <= 768 ? 1 : 4;
+  }
+
+  function updateCarousel() {
+    const perView = imagesPerView();
+    const percentage = 100 / perView;
+    track.style.transform = `translateX(-${index * percentage}%)`;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    const maxIndex = images.length - imagesPerView();
+    if (index < maxIndex) {
+      index++;
+      updateCarousel();
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (index > 0) {
+      index--;
+      updateCarousel();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    index = 0;
+    updateCarousel();
+  });
+</script>
+
+</body>
+</html>
